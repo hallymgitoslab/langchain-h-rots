@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-h-rots"
+version = "0.1.0"
+description = "H-ROTS semantic HTML table preprocessing for LangChain"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "H-ROTS contributors"}]
+dependencies = [
+    "h-rots>=0.1.2,<0.2",
+    "langchain-core>=1.0,<2.0",
+    "beautifulsoup4>=4.12,<5",
+]
+keywords = ["langchain", "rag", "html", "tables", "document-transformer", "h-rots"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "build>=1", "twine>=6"]
+
+[project.urls]
+Homepage = "https://github.com/hallymgitoslab/langchain-h-rots"
+Repository = "https://github.com/hallymgitoslab/langchain-h-rots"
+Issues = "https://github.com/hallymgitoslab/langchain-h-rots/issues"
+"H-ROTS" = "https://github.com/hallymgitoslab/H-ROTS"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["langchain_h_rots*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
