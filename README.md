@@ -126,3 +126,7 @@ See [release instructions](docs/releasing.md).
 - [Integration issue tracker](https://github.com/hallymgitoslab/langchain-h-rots/issues)
 
 Licensed under Apache-2.0. H-ROTS remains a separate dependency; its core implementation is not duplicated here.
+
+## Version 0.1.1
+
+Requires H-ROTS 0.1.3 or later (within the 0.1 series) for improved local header transitions in tables with inherited rowspans. The transformer API and document metadata behavior are unchanged.

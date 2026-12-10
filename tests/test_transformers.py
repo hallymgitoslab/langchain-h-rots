@@ -100,3 +100,23 @@ def test_empty_conversion_fallback(monkeypatch):
                         lambda html, mode: "")
     doc = Document(page_content="<table><tr><td>value</td></tr></table>")
     assert HROTSTransformer().transform_documents([doc])[0].page_content == "value"
+
+
+def test_unscoped_dynamic_headers_under_rowspan():
+    html = """<table>
+      <thead><tr><th>Server</th><th>CPU</th><th>Memory</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="3">Server A</th><td>16 cores</td><td>64 GB</td></tr>
+        <tr><th>Storage</th><th>Network</th></tr>
+        <tr><td>2 TB</td><td>10 Gbps</td></tr>
+      </tbody>
+    </table>"""
+    actual = HROTSTransformer(mode="fullpath").transform_documents(
+        [Document(page_content=html)]
+    )[0].page_content
+    assert "CPU: 16 cores" in actual
+    assert "Memory: 64 GB" in actual
+    assert "Storage: 2 TB" in actual
+    assert "Network: 10 Gbps" in actual
+    assert "CPU: Storage" not in actual
+    assert "Memory: Network" not in actual
